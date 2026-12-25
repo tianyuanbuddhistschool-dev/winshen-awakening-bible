@@ -1,0 +1,4 @@
+{
+  "projects": {"default": "winshen-hypnosis"},
+  "targets": {"winshen-hypnosis": {"hosting": {"awake": ["winshen-awakening-bible"]}}}
+}

@@ -1,0 +1,870 @@
+{
+ "schema_version": 1,
+ "manifest_version": 2,
+ "generated_at": "2026-12-25T23:27:11+08:00",
+ "cache_prefix": "awakening-bible-v1",
+ "total_files": 104,
+ "total_bytes": 120580218,
+ "tiers": [
+  {
+   "tier": "T0",
+   "label": "外殼、內容同安全喚醒",
+   "install_required": true,
+   "files": [
+    {
+     "url": "index.html",
+     "tier": "T0",
+     "kind": "asset",
+     "bytes": 1239,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "styles.css",
+     "tier": "T0",
+     "kind": "asset",
+     "bytes": 28889,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "app.js",
+     "tier": "T0",
+     "kind": "asset",
+     "bytes": 32885,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "manifest.json",
+     "tier": "T0",
+     "kind": "asset",
+     "bytes": 985,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "icons/icon-192.png",
+     "tier": "T0",
+     "kind": "asset",
+     "bytes": 51836,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "icons/icon-512.png",
+     "tier": "T0",
+     "kind": "asset",
+     "bytes": 292162,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "icons/icon-maskable-512.png",
+     "tier": "T0",
+     "kind": "asset",
+     "bytes": 227280,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "xy/masters.json",
+     "tier": "T0",
+     "kind": "json",
+     "bytes": 12567,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "xy/techniques.json",
+     "tier": "T0",
+     "kind": "json",
+     "bytes": 18678,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "xy/curriculum.json",
+     "tier": "T0",
+     "kind": "json",
+     "bytes": 33606,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "xy/parapsychology.json",
+     "tier": "T0",
+     "kind": "json",
+     "bytes": 7194,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "xy/self_hypnosis.json",
+     "tier": "T0",
+     "kind": "json",
+     "bytes": 123721,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "xy/practices.json",
+     "tier": "T0",
+     "kind": "json",
+     "bytes": 16091,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "xy/content_all.json",
+     "tier": "T0",
+     "kind": "json",
+     "bytes": 215120,
+     "duration_sec": null,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_正常.mp3",
+     "tier": "T0",
+     "kind": "audio",
+     "bytes": 347276,
+     "duration_sec": 69.35,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_中斷.mp3",
+     "tier": "T0",
+     "kind": "audio",
+     "bytes": 185036,
+     "duration_sec": 36.9,
+     "required": true
+    }
+   ]
+  },
+  {
+   "tier": "T1",
+   "label": "修習十二組合與獨立喚醒",
+   "install_required": true,
+   "files": [
+    {
+     "url": "xy/audio/修習_L1_03_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 911036,
+     "duration_sec": 182.11,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_1_03_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 360716,
+     "duration_sec": 72.04,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L1_06_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 1967516,
+     "duration_sec": 393.39,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_1_06_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 361556,
+     "duration_sec": 72.21,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L1_06_02.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 1897556,
+     "duration_sec": 379.42,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_1_06_02.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 361796,
+     "duration_sec": 72.26,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L2_10_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 3016436,
+     "duration_sec": 603.19,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_2_10_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 360836,
+     "duration_sec": 72.06,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L2_10_02.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 3043196,
+     "duration_sec": 608.54,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_2_10_02.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 364076,
+     "duration_sec": 72.71,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L2_15_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 4481156,
+     "duration_sec": 896.12,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_2_15_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 364316,
+     "duration_sec": 72.76,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L3_15_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 4441556,
+     "duration_sec": 888.22,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_3_15_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 364196,
+     "duration_sec": 72.74,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L3_20_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 5765396,
+     "duration_sec": 1152.98,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_3_20_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 363596,
+     "duration_sec": 72.62,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L3_20_02.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 5777276,
+     "duration_sec": 1155.34,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_3_20_02.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 363476,
+     "duration_sec": 72.59,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L4_15_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 4422356,
+     "duration_sec": 884.38,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_4_15_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 364076,
+     "duration_sec": 72.71,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L4_20_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 5806676,
+     "duration_sec": 1161.22,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_4_20_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 363476,
+     "duration_sec": 72.59,
+     "required": true
+    },
+    {
+     "url": "xy/audio/修習_L4_30_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 8624756,
+     "duration_sec": 1724.86,
+     "required": true
+    },
+    {
+     "url": "xy/audio/喚醒_4_30_01.mp3",
+     "tier": "T1",
+     "kind": "audio",
+     "bytes": 363836,
+     "duration_sec": 72.66,
+     "required": true
+    }
+   ]
+  },
+  {
+   "tier": "T2",
+   "label": "實踐引導與教學課程",
+   "install_required": true,
+   "files": [
+    {
+     "url": "xy/audio/實踐_01.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 693956,
+     "duration_sec": 138.69,
+     "required": true
+    },
+    {
+     "url": "xy/audio/實踐_02.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 716396,
+     "duration_sec": 143.18,
+     "required": true
+    },
+    {
+     "url": "xy/audio/實踐_03.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 702716,
+     "duration_sec": 140.44,
+     "required": true
+    },
+    {
+     "url": "xy/audio/實踐_04.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 691556,
+     "duration_sec": 138.21,
+     "required": true
+    },
+    {
+     "url": "xy/audio/實踐_05.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 735956,
+     "duration_sec": 147.09,
+     "required": true
+    },
+    {
+     "url": "xy/audio/實踐_06.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 719036,
+     "duration_sec": 143.7,
+     "required": true
+    },
+    {
+     "url": "xy/audio/實踐_07.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 740996,
+     "duration_sec": 148.1,
+     "required": true
+    },
+    {
+     "url": "xy/audio/實踐_08.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 928916,
+     "duration_sec": 185.69,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_01.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 440876,
+     "duration_sec": 88.06,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_02.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 443636,
+     "duration_sec": 88.62,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_03.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 450956,
+     "duration_sec": 90.08,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_04.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 448076,
+     "duration_sec": 89.5,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_05.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 475076,
+     "duration_sec": 94.9,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_06.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 465716,
+     "duration_sec": 93.03,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_07.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 443276,
+     "duration_sec": 88.54,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_08.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 451436,
+     "duration_sec": 90.18,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_09.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 436316,
+     "duration_sec": 87.15,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_10.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 440996,
+     "duration_sec": 88.09,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_11.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 442556,
+     "duration_sec": 88.4,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_12.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 453596,
+     "duration_sec": 90.61,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_13.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 483116,
+     "duration_sec": 96.51,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_14.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 463196,
+     "duration_sec": 92.53,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_15.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 464516,
+     "duration_sec": 92.79,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_16.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 448556,
+     "duration_sec": 89.6,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_17.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 470996,
+     "duration_sec": 94.09,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_18.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 468356,
+     "duration_sec": 93.56,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_19.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 471716,
+     "duration_sec": 94.23,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_20.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 482996,
+     "duration_sec": 96.49,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_21.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 443276,
+     "duration_sec": 88.54,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_22.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 444116,
+     "duration_sec": 88.71,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_23.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 457076,
+     "duration_sec": 91.3,
+     "required": true
+    },
+    {
+     "url": "xy/audio/課程_24.mp3",
+     "tier": "T2",
+     "kind": "audio",
+     "bytes": 480236,
+     "duration_sec": 95.94,
+     "required": true
+    }
+   ]
+  },
+  {
+   "tier": "T3",
+   "label": "八部、意識探索與聲景",
+   "install_required": true,
+   "files": [
+    {
+     "url": "xy/audio/體系_01.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 302876,
+     "duration_sec": 60.47,
+     "required": true
+    },
+    {
+     "url": "xy/audio/體系_02.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 286916,
+     "duration_sec": 57.28,
+     "required": true
+    },
+    {
+     "url": "xy/audio/體系_03.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 312716,
+     "duration_sec": 62.44,
+     "required": true
+    },
+    {
+     "url": "xy/audio/體系_04.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 279236,
+     "duration_sec": 55.74,
+     "required": true
+    },
+    {
+     "url": "xy/audio/體系_05.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 326396,
+     "duration_sec": 65.18,
+     "required": true
+    },
+    {
+     "url": "xy/audio/體系_06.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 287396,
+     "duration_sec": 57.38,
+     "required": true
+    },
+    {
+     "url": "xy/audio/體系_07.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 327596,
+     "duration_sec": 65.42,
+     "required": true
+    },
+    {
+     "url": "xy/audio/體系_08.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 292436,
+     "duration_sec": 58.38,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_01.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 187076,
+     "duration_sec": 37.3,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_02.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 155396,
+     "duration_sec": 30.97,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_03.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 161636,
+     "duration_sec": 32.22,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_04.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 166796,
+     "duration_sec": 33.25,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_05.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 174236,
+     "duration_sec": 34.74,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_06.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 135236,
+     "duration_sec": 26.94,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_07.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 150596,
+     "duration_sec": 30.01,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_08.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 151676,
+     "duration_sec": 30.22,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_09.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 145196,
+     "duration_sec": 28.93,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_10.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 144956,
+     "duration_sec": 28.88,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_11.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 150716,
+     "duration_sec": 30.03,
+     "required": true
+    },
+    {
+     "url": "xy/audio/探索_12.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 179036,
+     "duration_sec": 35.7,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_01.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600548,
+     "duration_sec": 600.0,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_02.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600524,
+     "duration_sec": 600.0,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_03.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600524,
+     "duration_sec": 600.0,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_04.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600524,
+     "duration_sec": 600.0,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_05.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600524,
+     "duration_sec": 600.0,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_06.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600524,
+     "duration_sec": 600.0,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_07.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600524,
+     "duration_sec": 600.0,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_08.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600524,
+     "duration_sec": 600.0,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_09.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600524,
+     "duration_sec": 600.0,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_10.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3650596,
+     "duration_sec": 599.95,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_11.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600524,
+     "duration_sec": 600.0,
+     "required": true
+    },
+    {
+     "url": "xy/music/聲景_12.mp3",
+     "tier": "T3",
+     "kind": "audio",
+     "bytes": 3600617,
+     "duration_sec": 600.0,
+     "required": true
+    }
+   ]
+  }
+ ]
+}
