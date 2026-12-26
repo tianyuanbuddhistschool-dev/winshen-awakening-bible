@@ -8,7 +8,7 @@ const CACHE = 'awakening-bible-v1';
 const S = {
   tab: 'home', data: {}, manifest: null, audio: null, state: 'IDLE',
   cur: null, wakeMode: null, preloadState: null, search: '',
-  progress: null, events: null, theme: 'dark', music: null,
+  progress: null, events: null, theme: 'dark', music: null, breathOn: false, breathStart: 0, breathPhase: 0, breathPat: null,
 };
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -124,6 +124,54 @@ function renderTheme() {
     : '<svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/></svg>';
 }
 
+
+/* ── 呼吸節拍：真正計秒（吸／屏／呼），與旁白互斥 ── */
+const BREATH_FILE = { '446':'呼吸節拍_四四六', '478':'呼吸節拍_四七八', '468':'呼吸節拍_四六八' };
+const BREATH_PAT = { '446':[4,4,6], '478':[4,7,8], '468':[4,6,8] };
+let breathRaf = 0;
+function normBreath(b) {
+  const s = String(b == null ? '' : b).replace(/四/g,'4').replace(/七/g,'7').replace(/六/g,'6').replace(/八/g,'8').replace(/[^0-9]/g,'');
+  return BREATH_PAT[s] ? s : '446';
+}
+function stopBreath() {
+  S.breathOn = false;
+  if (breathRaf) { cancelAnimationFrame(breathRaf); breathRaf = 0; }
+  const ba = document.getElementById('breathAudio');
+  try { if (ba) { ba.pause(); ba.currentTime = 0; } } catch(e) {}
+  document.querySelectorAll('.breath-orb').forEach(o => { o.textContent = '吸氣'; o.style.transform = 'scale(1)'; });
+  document.querySelectorAll('.breath-toggle').forEach(b => b.textContent = b.dataset.label || '開呼吸節拍（語音）');
+}
+function toggleBreath(patKey) {
+  if (S.breathOn) { stopBreath(); return; }
+  if (S.state === 'WAKE_REQUIRED' || S.state === 'WAKE_PLAYING') { toast('先跟我完成安全喚醒，再開呼吸節拍'); return; }
+  if (S.state === 'INDUCING' && S.audio && !S.audio.paused) S.audio.pause();
+  const key = BREATH_PAT[patKey] ? patKey : '446';
+  S.breathPat = key; S.breathOn = true; S.breathPhase = 0;
+  S.breathStart = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const ba = document.getElementById('breathAudio');
+  if (ba) { ba.src = audioUrl(BREATH_FILE[key]); ba.currentTime = 0; ba.loop = true; ba.play().catch(() => toast('撳多一下開呼吸節拍')); }
+  document.querySelectorAll('.breath-toggle').forEach(b => b.textContent = '停呼吸節拍');
+  tickBreath();
+}
+function tickBreath() {
+  if (!S.breathOn) return;
+  const pat = BREATH_PAT[S.breathPat] || BREATH_PAT['446'];
+  const names = ['吸氣', '屏息', '呼氣'];
+  const total = pat[0] + pat[1] + pat[2];
+  const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const t = ((now - (S.breathStart || now)) / 1000) % total;
+  let i = 0; if (t >= pat[0] + pat[1]) i = 2; else if (t >= pat[0]) i = 1;
+  const end = i === 0 ? pat[0] : (i === 1 ? pat[0] + pat[1] : total);
+  const left = Math.max(1, Math.ceil(end - t));
+  document.querySelectorAll('.breath-orb').forEach(o => {
+    o.textContent = names[i] + ' ' + left;
+    o.style.transform = i === 0 ? 'scale(1.22)' : (i === 2 ? 'scale(.86)' : 'scale(1.05)');
+  });
+  S.breathPhase = i;
+  breathRaf = requestAnimationFrame(tickBreath);
+}
+
+
 /* ── 安全喚醒狀態機 ── */
 function ensureMediaSession(title, sub) {
   if (!('mediaSession' in navigator)) return;
@@ -140,9 +188,10 @@ const setWakeLock = on => {
   const s = $('#seekRange'); if (s) s.disabled = on;
   const q = $('#speedSel'); if (q) q.disabled = on;
 };
-function playLogical(logical, title, sub, module, itemId, durSec, wakeLogical) {
+function playLogical(logical, title, sub, module, itemId, durSec, wakeLogical, breathPat) {
   const a = S.audio;
-  S.cur = { logical, title, sub, module, itemId, durSec, wakeLogical: wakeLogical || '喚醒_正常' };
+  stopBreath();
+  S.cur = { logical, title, sub, module, itemId, durSec, wakeLogical: wakeLogical || '喚醒_正常', breathKey: breathPat ? normBreath(breathPat) : null };
   S.state = 'INDUCING'; setWakeLock(false);
   a.src = audioUrl(logical); a.playbackRate = 1;
   ensureMediaSession(title, sub);
@@ -186,6 +235,7 @@ function interrupt(reason) {
   showRecall();
 }
 function stopAll() {
+  stopBreath();
   const a = S.audio;
   const b0 = $('#bgmAudio'); if (b0) b0.pause();
   if (S.state === 'INDUCING') { S.takeWakeRecall = false; enterWake('interrupt'); }
@@ -214,6 +264,12 @@ function renderPlayer() {
       <option value="">配樂：唔開</option>
       ${D('music').map(m => `<option value="${esc(m.audio)}">配樂：${esc(m.title)}</option>`).join('')}
     </select></div>
+    ${S.cur.breathKey ? (() => { const bp = BREATH_PAT[S.cur.breathKey]; return `<div class="breath-wrap">
+      <div class="breath-orb">${S.breathOn ? '呼吸' : '吸氣'}</div>
+      <div style="flex:1">
+        <div style="font-size:12px;color:var(--green)">呼吸節拍：吸 ${bp[0]} · 停 ${bp[1]} · 呼 ${bp[2]} 秒（我用聲音報：吸氣／屏息／呼氣；開節拍會停低旁白，跟完再繼續聽）</div>
+        <button class="ghost-btn breath-toggle" data-breathpat="${S.cur.breathKey}" style="margin-top:6px">${S.breathOn ? '停呼吸節拍' : '開呼吸節拍（語音）'}</button>
+      </div></div>`; })() : ''}
     <input id="seekRange" type="range" min="0" max="100" value="0" ${wake?'disabled':''} style="width:100%;margin-top:10px">
     <div class="row" style="justify-content:space-between;font-size:12px;color:var(--muted)">
       <span id="tCur">0:00</span><span id="tDur">${fmt(a.duration || c.durSec || 0)}</span>
@@ -232,6 +288,7 @@ function renderPlayer() {
   const selBgm = $('#bgmSel'); if (selBgm) selBgm.value = S.music || '';
   $('#speedSel').onchange = e => { if (!wake) a.playbackRate = +e.target.value; };
   $('#seekRange').oninput = e => { if (!wake && a.duration) a.currentTime = a.duration * (+e.target.value / 100); };
+  document.querySelectorAll('#playerHost [data-breathpat]').forEach(b => b.onclick = () => toggleBreath(b.dataset.breathpat));
   const bgm = $('#bgmAudio');
   $('#bgmSel').onchange = e => {
     S.music = e.target.value;
@@ -350,7 +407,7 @@ function bindCurriculum() {
 /* ── 自我修習 ── */
 function startSelf(x) {
   S.is3min = x.minutes <= 3;
-  playLogical(x.audio, x.scene, x.level + '・' + x.minutes + '分鐘', '自我修習', x.id, x.minutes * 60, x.wake_audio);
+  playLogical(x.audio, x.scene, x.level + '・' + x.minutes + '分鐘', '自我修習', x.id, x.minutes * 60, x.wake_audio, x.breath);
 }
 function viewSelf() {
   const levels = ['初級根基安住','中級靜心覺知','進級第三眼與高我','高級覺醒與整合'];
@@ -393,7 +450,9 @@ function bindPara() {
 /* ── 實踐引導 ── */
 function startPractice(p) {
   S.is3min = false;
-  playLogical(p.audio, p.title, p.group, '實踐引導', p.id, p.minutes * 60, '喚醒_正常');
+  const tt = p.title + (p.script || '');
+  const bp = /四七八|4-7-8/.test(tt) ? '478' : (/四六八|4-6-8/.test(tt) ? '468' : '446');
+  playLogical(p.audio, p.title, p.group, '實踐引導', p.id, p.minutes * 60, '喚醒_正常', bp);
 }
 function viewPractice() {
   return `<div class="section-title"><h2>我帶你親身練</h2><small>八套・跟住八部核心</small></div>
@@ -437,10 +496,18 @@ function viewTools() {
     <p class="meta">分四級順序下載，斷網會記住已收好嘅檔案，返嚟接着載，唔會重頭。</p></div>
   <div class="card"><h3>我陪你行過幾多</h3>
     <p>連續 ${S.progress.stats.streak_days} 日・本月 ${S.progress.stats.monthly_count} 次・最長 ${S.progress.stats.longest_days} 日</p>
-    <p class="meta">全部只存喺你部裝置，唔上傳。</p></div>`;
+    <p class="meta">全部只存喺你部裝置，唔上傳。</p></div>
+  <div class="card"><h3>呼吸節拍（真正計秒）</h3>
+    <p class="meta">我跟實際秒數報「吸氣／屏息／呼氣」，開節拍時旁白會停低，跟完再繼續聽，唔會漏。</p>
+    <div class="breath-wrap"><div class="breath-orb">吸氣</div><div style="flex:1"><div class="row">
+      <button class="ghost-btn breath-toggle" data-breathpat="446" data-label="四四六：開節拍">四四六：開節拍</button>
+      <button class="ghost-btn breath-toggle" data-breathpat="478" data-label="四七八：開節拍">四七八：開節拍</button>
+      <button class="ghost-btn breath-toggle" data-breathpat="468" data-label="四六八：開節拍">四六八：開節拍</button>
+    </div></div></div></div>`;
 }
 function bindTools() {
   $('#preload2').onclick = () => startPreload();
+  document.querySelectorAll('#main [data-breathpat]').forEach(b => b.onclick = () => toggleBreath(b.dataset.breathpat));
   $('#searchInput').oninput = e => {
     const q = e.target.value.trim();
     if (q.length < 2) { $('#searchOut').innerHTML = ''; return; }
@@ -472,6 +539,7 @@ function viewAbout() {
 function viewManual() {
   return `<div class="section-title"><h2>使用手冊</h2><small>我一步一步話你知</small></div>
   ${[['點樣開始','揀「自我修習」或者「實踐引導」，撳開始，跟住我把聲就得。'],
+     ['呼吸節拍點樣跟','自我催眠或實踐引導開始後，播放器有「開呼吸節拍（語音）」；佢跟真秒數報吸氣、屏息、呼氣，開節拍時旁白會停低，跟完再繼續聽。工具頁亦有獨立呼吸節拍。'],
      ['點樣離線聽','撳「預載全部音檔」，等顯示「離線就緒」，之後飛航模式都聽到。'],
      ['點樣熄屏聽','開始播放後直接鎖屏，唔好掣停；和解鎖畫面一樣繼續播。'],
      ['加去主畫面','用瀏覽器選單揀「加入主畫面」，下次一撳就到。'],

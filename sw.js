@@ -1,10 +1,11 @@
 /* 我創造的覺醒聖經 —— 服務工作檔：只儲存不刪除，啟用時唔清除任何快取 */
-const CACHE = 'awakening-bible-v2';
+const CACHE = 'awakening-bible-v3';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.json',
   './xy/masters.json', './xy/techniques.json', './xy/curriculum.json',
   './xy/parapsychology.json', './xy/self_hypnosis.json', './xy/practices.json',
   './xy/content_all.json', './xy/preload_manifest.json',
-  './xy/audio/喚醒_正常.mp3', './xy/audio/喚醒_中斷.mp3'];
+  './xy/audio/喚醒_正常.mp3', './xy/audio/喚醒_中斷.mp3',
+  './xy/audio/呼吸節拍_四四六.mp3', './xy/audio/呼吸節拍_四七八.mp3', './xy/audio/呼吸節拍_四六八.mp3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
