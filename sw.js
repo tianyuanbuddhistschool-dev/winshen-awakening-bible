@@ -1,5 +1,5 @@
 /* 我創造的覺醒聖經 —— 服務工作檔：只儲存不刪除，啟用時唔清除任何快取 */
-const CACHE = 'awakening-bible-v1';
+const CACHE = 'awakening-bible-v2';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.json',
   './xy/masters.json', './xy/techniques.json', './xy/curriculum.json',
   './xy/parapsychology.json', './xy/self_hypnosis.json', './xy/practices.json',

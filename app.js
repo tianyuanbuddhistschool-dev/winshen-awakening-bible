@@ -117,6 +117,8 @@ function go(tab) { stopAll(); S.tab = tab; renderNav(); render(); window.scrollT
 
 /* ── 光暗掣（太陽／月亮圖示，無英文無表情） ── */
 function renderTheme() {
+  document.documentElement.setAttribute('data-theme', S.theme);
+  const tm = document.querySelector('meta[name="theme-color"]'); if (tm) tm.setAttribute('content', S.theme === 'dark' ? '#07080b' : '#f4efe0');
   $('#themeBtn').innerHTML = S.theme === 'dark'
     ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
     : '<svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/></svg>';
@@ -185,6 +187,7 @@ function interrupt(reason) {
 }
 function stopAll() {
   const a = S.audio;
+  const b0 = $('#bgmAudio'); if (b0) b0.pause();
   if (S.state === 'INDUCING') { S.takeWakeRecall = false; enterWake('interrupt'); }
   else if (a) { a.pause(); }
 }
@@ -226,10 +229,12 @@ function renderPlayer() {
     if (S.state === 'WAKE_PLAYING') { S.takeWakeRecall = true; }
   };
   $('#speedSel').value = a.playbackRate || 1;
+  const selBgm = $('#bgmSel'); if (selBgm) selBgm.value = S.music || '';
   $('#speedSel').onchange = e => { if (!wake) a.playbackRate = +e.target.value; };
   $('#seekRange').oninput = e => { if (!wake && a.duration) a.currentTime = a.duration * (+e.target.value / 100); };
   const bgm = $('#bgmAudio');
   $('#bgmSel').onchange = e => {
+    S.music = e.target.value;
     if (!e.target.value) { bgm.pause(); return; }
     bgm.src = musicUrl(e.target.value); bgm.volume = 0.72; bgm.play().catch(()=>{});
   };

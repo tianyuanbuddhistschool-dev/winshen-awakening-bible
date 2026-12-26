@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "manifest_version": 2,
- "generated_at": "2026-12-25T23:27:11+08:00",
- "cache_prefix": "awakening-bible-v1",
+ "manifest_version": 3,
+ "generated_at": "2026-12-26T12:13:24+08:00",
+ "cache_prefix": "awakening-bible-v2",
  "total_files": 104,
- "total_bytes": 120580218,
+ "total_bytes": 120580635,
  "tiers": [
   {
    "tier": "T0",
@@ -15,7 +15,7 @@
      "url": "index.html",
      "tier": "T0",
      "kind": "asset",
-     "bytes": 1239,
+     "bytes": 1290,
      "duration_sec": null,
      "required": true
     },
@@ -31,7 +31,7 @@
      "url": "app.js",
      "tier": "T0",
      "kind": "asset",
-     "bytes": 32885,
+     "bytes": 33251,
      "duration_sec": null,
      "required": true
     },
